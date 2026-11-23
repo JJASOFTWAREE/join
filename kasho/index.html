@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كاشو — حاسبة البلوت | جرّبه قبل الجميع</title>
+<meta name="description" content="كاشو، حاسبة البلوت: سجّل النتيجة بلمسة واعرف كم يبيلكم. جرّبه قبل إطلاقه على Google Play، بضغطتين من جوالك.">
+<meta property="og:title" content="كاشو — حاسبة البلوت | جرّبه قبل الجميع">
+<meta property="og:description" content="سجّل نتيجة البلوت بلمسة، واعرف كم يبيلكم. جرّبه قبل الجميع بضغطتين من جوالك الأندرويد.">
+<meta property="og:image" content="https://jjasoftwaree.github.io/join/kasho/share.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjasoftwaree.github.io/join/kasho/">
+<meta name="theme-color" content="#0e0d0b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f3ea" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141210'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='22' fill='%23d8b56a' text-anchor='middle'%3EJJA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ea; --surface:#ffffff; --surface2:#f1ebdd; --line:#e3d9c4;
+  --text:#1d1a14; --muted:#5f5747; --gold:#9a6d1c; --gold-strong:#7d5612;
+  --on-gold:#ffffff; --ok:#1f7a45; --on-ok:#ffffff; --ok-bg:#e3f4ea;
+  --g-blue:#0b57d0; --g-on:#ffffff;
+  --shadow:0 1px 2px rgba(60,40,0,.06),0 8px 24px rgba(60,40,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e0d0b; --surface:#181612; --surface2:#211e18; --line:#2f2a21;
+    --text:#f3ede0; --muted:#b5ab97; --gold:#d8b56a; --gold-strong:#e8c87e;
+    --on-gold:#1a1408; --ok:#7fd3a0; --on-ok:#0c2416; --ok-bg:#16291e;
+    --g-blue:#a8c7fa; --g-on:#062e6f;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e0d0b; --surface:#181612; --surface2:#211e18; --line:#2f2a21;
+  --text:#f3ede0; --muted:#b5ab97; --gold:#d8b56a; --gold-strong:#e8c87e;
+  --on-gold:#1a1408; --ok:#7fd3a0; --on-ok:#0c2416; --ok-bg:#16291e;
+  --g-blue:#a8c7fa; --g-on:#062e6f;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6;font-size:17px}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:460px;margin:0 auto;padding:0 16px 28px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.mark{width:34px;height:34px;border-radius:10px;background:#141210;color:#d8b56a;display:grid;place-items:center;font:700 11px/1 Arial,sans-serif;border:1px solid #3a3226}
+.brand span{direction:ltr}
+.q{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-weight:700;font-size:19px;cursor:pointer}
+.stores{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px 0 12px}
+.store{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 16px 6px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);direction:ltr}
+.store svg{flex:none}
+.store b{display:block;font-size:14.5px;line-height:1.25;font-weight:700}
+.store small{display:block;font-size:12.5px;line-height:1.35;font-weight:600;direction:rtl;text-align:left}
+.store.on{border-color:var(--ok)}
+.store.on small{color:var(--ok)}
+.store.soon{opacity:.62}
+.store.soon small{color:var(--muted)}
+.is-ios .store.soon{opacity:1;border-color:var(--gold)}
+.is-ios .store.soon small{color:var(--gold-strong)}
+.is-ios .store.on{opacity:.62;border-color:var(--line)}
+.is-ios .store.on small{color:var(--muted)}
+.is-ios .dots{display:none}
+.dots{display:flex;justify-content:center;gap:8px;margin:6px 0 2px}
+.dots i{width:28px;height:6px;border-radius:99px;background:var(--line)}
+.dots i.on{background:var(--gold)}
+.dots i.done{background:var(--ok)}
+.screen{flex:1;display:flex;flex-direction:column;animation:in .22s cubic-bezier(.2,0,0,1)}
+@keyframes in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weight:700;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 0 6px;font-size:16.5px}
+
+/* Screen 1 */
+.icons{display:flex;justify-content:center;gap:16px;margin:22px 0 6px;flex-wrap:wrap}
+.icons figure{margin:0;display:grid;justify-items:center;gap:8px;width:96px}
+.icons img{width:84px;height:84px;border-radius:20px;box-shadow:var(--shadow)}
+.icons figcaption{font-size:14.5px;font-weight:600;text-align:center;line-height:1.35}
+/* Four apps stand in one row: smaller tiles. */
+.icons.four{gap:8px}
+.icons.four figure{width:76px}
+.icons.four img{width:66px;height:66px;border-radius:16px}
+.icons.four figcaption{font-size:13px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:12px 18px;border-radius:18px;background:var(--gold);color:var(--on-gold);font:inherit;font-weight:700;text-decoration:none;font-size:20px;border:0;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn:active{filter:brightness(.94)}
+.btn.ok{background:var(--ok);color:var(--on-ok)}
+.btn.big{min-height:68px;font-size:22px;margin-top:22px;box-shadow:var(--shadow)}
+.btn:focus-visible,.q:focus-visible,.link:focus-visible,.ghost:focus-visible{outline:3px solid var(--gold-strong);outline-offset:3px}
+.hint{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px;margin:16px 0 0;padding:12px 14px;border-radius:16px;background:var(--surface);border:1px dashed var(--line);color:var(--muted);font-size:15.5px;text-align:center}
+.gbtn{display:inline-flex;align-items:center;min-height:34px;padding:4px 14px;border-radius:99px;font-weight:600;font-size:14.5px;white-space:nowrap;unicode-bidi:isolate}
+.gbtn.outline{border:1.5px solid var(--g-blue);color:var(--g-blue)}
+.gbtn.fill{background:var(--g-blue);color:var(--g-on);direction:ltr}
+.tap{flex:none;color:var(--gold)}
+
+/* Screen 2 */
+.app{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow);margin-top:12px}
+.app .row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.app img{width:60px;height:60px;border-radius:15px;flex:none}
+.app h2{margin:0;font-size:19px;line-height:1.35}
+.tag{display:inline-block;margin-top:2px;font-size:13.5px;font-weight:600;color:var(--gold-strong)}
+.app.done{border-color:var(--ok)}
+.done-mark{margin-inline-start:auto;flex:none;width:34px;height:34px;border-radius:50%;background:var(--ok);color:var(--on-ok);display:none;place-items:center}
+.app.done .done-mark{display:grid}
+.waitbox{display:flex;align-items:center;justify-content:center;gap:14px;min-height:60px;border-radius:18px;background:var(--surface2);padding:8px 14px}
+.ring{width:44px;height:44px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .track{stroke:var(--line)}
+.ring .bar{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.waitbox b{font-size:17px}
+.waitbox time{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;direction:ltr;unicode-bidi:isolate;color:var(--gold-strong)}
+.under{display:flex;justify-content:center;min-height:0}
+.link{background:none;border:0;color:var(--muted);font:inherit;font-size:14.5px;min-height:48px;padding:6px 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.note{text-align:center;color:var(--muted);font-size:14px;margin:8px 0 0}
+.keep{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--ok-bg);font-size:15.5px;font-weight:600}
+.keep svg{flex:none;color:var(--ok)}
+
+/* Foot */
+.foot{margin-top:auto;padding-top:22px;display:grid;gap:10px}
+.ghost{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-weight:600;font-size:16px;text-decoration:none;width:100%;cursor:pointer}
+.ios{background:var(--surface);border:1px solid var(--gold);border-radius:16px;padding:12px 14px;margin-top:14px;font-size:15.5px;text-align:center}
+.help{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 16px 14px;margin-top:12px;font-size:15.5px}
+.help h3{font-size:16px;margin:12px 0 2px}
+.help p{margin:0;color:var(--muted)}
+.help .ghost{margin-top:8px}
+.copy{color:var(--muted);font-size:13px;text-align:center;margin-top:4px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="mark" aria-hidden="true">JJA</div><span>JJA Software</span></div>
+    <button class="q" type="button" id="helpBtn" aria-label="مساعدة" aria-expanded="false" aria-controls="help">؟</button>
+  </header>
+  <div class="stores">
+    <span class="store on">
+      <svg width="20" height="22" viewBox="0 0 22 24" aria-hidden="true"><path d="M1 1.2 12.3 12 1 22.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z" fill="#00a0ff"/><path d="m16 8.3-3.7 3.7L1 1.2c.3-.2.8-.3 1.3-.1z" fill="#00f076"/><path d="M16 15.7 2.3 23c-.5.2-1 .1-1.3-.1L12.3 12z" fill="#ff3a44"/><path d="m16 8.3 4.3 2.4c1.2.7 1.2 1.9 0 2.6L16 15.7 12.3 12z" fill="#ffd400"/></svg>
+      <span><b>Google Play</b><small>متاح الآن</small></span>
+    </span>
+    <span class="store soon">
+      <svg width="20" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+      <span><b>App Store</b><small>قريبًا</small></span>
+    </span>
+  </div>
+  <div class="dots" aria-hidden="true"><i id="d1"></i><i id="d2"></i></div>
+
+  <div class="ios" id="notAndroid" hidden></div>
+
+  <!-- 1: join the testers group -->
+  <section class="screen" id="s1" hidden>
+    <div class="icons" id="icons" aria-hidden="true"></div>
+    <h1>جرّب كاشو قبل الجميع</h1>
+    <p class="sub">حاسبة البلوت، بضغطتين من جوالك</p>
+    <a class="btn big" id="join" href="https://groups.google.com/g/jja-software-testers">انضم الآن</a>
+    <div class="hint">
+      <span>في الصفحة التالية اضغط</span>
+      <span class="gbtn outline">الانضمام إلى المجموعة</span>
+      <span>ثم ارجع هنا</span>
+    </div>
+  </section>
+
+  <!-- 2: one button per app: join the test, wait, install -->
+  <section class="screen" id="s2" hidden>
+    <h1>اشترك في كاشو</h1>
+    <div class="hint" id="optinHint">
+      <span>بعد «اشترك» اضغط</span>
+      <span class="gbtn fill">Become a tester</span>
+      <span>ثم ارجع هنا</span>
+    </div>
+    <div id="apps"></div>
+    <div class="keep" id="keep" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+      <span>افتح كاشو وسجّل فيه صكاتكم، وأبقه عندك ١٤ يومًا</span>
+    </div>
+  </section>
+
+  <div class="help" id="help" hidden>
+    <h3>صفحة Google قالت إن التطبيق غير متاح لك؟</h3>
+    <p>انضم للمجموعة أولًا ثم ارجع واضغط «اشترك».</p>
+    <a class="ghost" href="https://groups.google.com/g/jja-software-testers">افتح صفحة المجموعة</a>
+    <h3>المتجر قال «لم يتم العثور على العنصر»؟</h3>
+    <p>المتجر يحتاج دقائق بعد الاشتراك. جرّب بعد قليل.</p>
+    <h3>هل تعمل على الآيفون؟</h3>
+    <p>لا، لجوالات أندرويد فقط.</p>
+    <h3>للتواصل</h3>
+    <p><a href="mailto:j.j.a.softeware@gmail.com" dir="ltr">j.j.a.softeware@gmail.com</a></p>
+    <button class="ghost" type="button" id="restart">ابدأ من جديد</button>
+  </div>
+
+  <div class="foot">
+    <a class="ghost" id="share" href="https://wa.me/?text=">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4M8.6 13.3l6.8 4"/></svg>
+      أرسله لربعك
+    </a>
+    <div class="copy"><bdi dir="ltr">© <span id="y">2026</span> JJA Software</bdi></div>
+  </div>
+</div>
+<script>
+(function(){
+  // Kasho only (the page for Baloot players); the icon is shared with the main page in ../icons/.
+  var APPS=[
+    {pkg:'sa.jja.kasho', name:'كاشو', tag:'مجاني بالكامل', on:true}
+  ].filter(function(a){ return a.on; });
+  // The store needs a while after joining before it shows the app; the install button waits this long.
+  var WAIT_MS=10*60*1000;
+  var GROUP='https://groups.google.com/g/jja-software-testers';
+  var DIGITS='٠١٢٣٤٥٦٧٨٩';
+  function ar(s){ return String(s).replace(/\d/g,function(d){ return DIGITS[d]; }); }
+  function $(id){ return document.getElementById(id); }
+
+  var KEY='kasho-join-v1', st=null;
+  try{ st=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+  if(!st){
+    st={joined:0, apps:{}};
+    // Someone who already joined the group on the main page (same group) skips that step here.
+    try{
+      var main=JSON.parse(localStorage.getItem('jja-join-v3')||'null');
+      if(main && main.joined){ st.joined=main.joined; if(main.apps && main.apps['sa.jja.kasho']) st.apps['sa.jja.kasho']=main.apps['sa.jja.kasho']; }
+    }catch(e){}
+  }
+  st.apps=st.apps||{};
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+  function app(pkg){ return st.apps[pkg]||(st.apps[pkg]={optinAt:0, opened:false}); }
+
+  $('icons').innerHTML=APPS.map(function(a){
+    return '<figure><img src="../icons/'+a.pkg+'.png" alt=""><figcaption>'+a.name+'</figcaption></figure>';
+  }).join('');
+  if(APPS.length===4) $('icons').classList.add('four');
+
+  var R=19, C=2*Math.PI*R;
+  function card(a){
+    var s=app(a.pkg), now=Date.now();
+    var left=s.optinAt ? Math.max(0, s.optinAt+WAIT_MS-now) : 0;
+    var state= !s.optinAt ? 'optin' : (left>0 && !s.skipped ? 'wait' : 'install');
+    var el=document.createElement('div');
+    el.className='app'+(s.opened?' done':''); el.dataset.pkg=a.pkg;
+    var head='<div class="row"><img src="../icons/'+a.pkg+'.png" alt=""><div><h2>'+a.name+'</h2><span class="tag">'+a.tag+'</span></div>'+
+      '<div class="done-mark" aria-label="تم"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div></div>';
+    var body;
+    if(state==='optin'){
+      body='<a class="btn" data-act="optin" href="https://play.google.com/apps/testing/'+a.pkg+'">اشترك</a>';
+    } else if(state==='wait'){
+      var m=Math.floor(left/60000), sec=Math.floor(left%60000/1000);
+      body='<div class="waitbox" role="timer" aria-label="نجهّز لك التطبيق"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="track" cx="22" cy="22" r="'+R+'"/>'+
+        '<circle class="bar" cx="22" cy="22" r="'+R+'" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(left/WAIT_MS)).toFixed(1)+'"/></svg>'+
+        '<b>نجهّز لك التطبيق</b><time>'+ar(m+':'+(sec<10?'0':'')+sec)+'</time></div>'+
+        '<div class="under"><button class="link" type="button" data-act="skip">جرّب الآن</button></div>';
+    } else {
+      body='<a class="btn ok" data-act="install" href="https://play.google.com/store/apps/details?id='+a.pkg+'">'+(s.opened?'افتح المتجر':'ثبّت')+'</a>'+
+        (s.opened?'':'<p class="note">إن لم يفتح، جرّب بعد دقائق</p>');
+    }
+    el.innerHTML=head+body;
+    return el;
+  }
+
+  var UA=navigator.userAgent;
+  var IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+  if(IOS) document.documentElement.classList.add('is-ios');
+
+  var signature='';
+  function render(){
+    if(IOS){ $('s1').hidden=true; $('s2').hidden=true; return; }
+    var two=!!st.joined;
+    $('s1').hidden=two; $('s2').hidden=!two;
+    $('d1').className= two ? 'done' : 'on';
+    $('d2').className= two ? 'on' : '';
+    if(!two) return;
+    var now=Date.now(), waiting=false, anyOpened=false, sig='';
+    APPS.forEach(function(a){
+      var s=app(a.pkg), left=s.optinAt ? s.optinAt+WAIT_MS-now : 0, w=left>0 && !s.skipped;
+      waiting=waiting||w; anyOpened=anyOpened||s.opened;
+      sig+=a.pkg+(s.optinAt?(w?'w':'i'):'o')+(s.opened?'d':'')+';';
+    });
+    // Rebuild a card only when its button changes; a running countdown just moves its ring and digits.
+    if(sig!==signature){
+      var box=$('apps'); box.innerHTML=''; APPS.forEach(function(a){ box.appendChild(card(a)); });
+      if(signature && /w/.test(signature) && navigator.vibrate && !document.hidden){ try{ navigator.vibrate(120); }catch(e){} }
+      signature=sig;
+    } else if(waiting){
+      APPS.forEach(function(a){
+        var s=app(a.pkg), left=s.optinAt ? s.optinAt+WAIT_MS-now : 0;
+        var el=document.querySelector('.app[data-pkg="'+a.pkg+'"] .waitbox'); if(!el||left<=0) return;
+        var m=Math.floor(left/60000), sec=Math.floor(left%60000/1000);
+        el.querySelector('time').textContent=ar(m+':'+(sec<10?'0':'')+sec);
+        el.querySelector('.bar').setAttribute('stroke-dashoffset',(C*(left/WAIT_MS)).toFixed(1));
+      });
+    }
+    $('optinHint').hidden=APPS.every(function(a){ return app(a.pkg).optinAt; });
+    $('keep').hidden=!anyOpened;
+  }
+
+  // The tap is recorded at once; the next screen shows when the person comes back from Google's page.
+  $('join').addEventListener('click', function(){ st.joined=Date.now(); save(); });
+  $('apps').addEventListener('click', function(e){
+    var t=e.target.closest('[data-act]'); if(!t) return;
+    var s=app(t.closest('.app').dataset.pkg);
+    if(t.dataset.act==='optin'){ s.optinAt=Date.now(); s.skipped=false; save(); }
+    else if(t.dataset.act==='skip'){ s.skipped=true; save(); render(); }
+    else if(t.dataset.act==='install'){ s.opened=true; save(); }
+  });
+  window.addEventListener('pageshow', render);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) render(); });
+  setInterval(function(){ if(!document.hidden && st.joined) render(); }, 1000);
+
+  $('helpBtn').addEventListener('click', function(){
+    var h=$('help'); h.hidden=!h.hidden; this.setAttribute('aria-expanded', String(!h.hidden));
+    if(!h.hidden) h.scrollIntoView({block:'nearest', behavior:'smooth'});
+  });
+  $('restart').addEventListener('click', function(){
+    st={joined:0, apps:{}}; save(); signature=''; $('help').hidden=true; render(); window.scrollTo(0,0);
+  });
+
+  if(!/Android/i.test(UA)){
+    var n=$('notAndroid'); n.hidden=false;
+    n.textContent= IOS ? 'نسخة الآيفون قريبًا. التجربة الآن لجوالات أندرويد.' : 'افتح هذه الصفحة من جوالك الأندرويد.';
+  }
+
+  var URL='https://jjasoftwaree.github.io/join/kasho/';
+  var MSG='كاشو، حاسبة البلوت: سجّل النتيجة بلمسة واعرف كم يبيلكم. جرّبه قبل الجميع بضغطتين:\n'+URL;
+  var share=$('share');
+  share.href='https://wa.me/?text='+encodeURIComponent(MSG);
+  share.addEventListener('click', function(e){
+    if(navigator.share){ e.preventDefault(); navigator.share({text:MSG}).catch(function(){}); }
+  });
+  $('y').textContent=new Date().getFullYear();
+  render();
+})();
+</script>
+</body>
+</html>
