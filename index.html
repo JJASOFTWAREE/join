@@ -82,6 +82,11 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
 .icons figure{margin:0;display:grid;justify-items:center;gap:8px;width:96px}
 .icons img{width:84px;height:84px;border-radius:20px;box-shadow:var(--shadow)}
 .icons figcaption{font-size:14.5px;font-weight:600;text-align:center;line-height:1.35}
+/* Four apps stand in one row: smaller tiles. */
+.icons.four{gap:8px}
+.icons.four figure{width:76px}
+.icons.four img{width:66px;height:66px;border-radius:16px}
+.icons.four figcaption{font-size:13px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:12px 18px;border-radius:18px;background:var(--gold);color:var(--on-gold);font:inherit;font-weight:700;text-decoration:none;font-size:20px;border:0;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .btn:active{filter:brightness(.94)}
 .btn.ok{background:var(--ok);color:var(--on-ok)}
@@ -202,7 +207,8 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
   var APPS=[
     {pkg:'sa.taibah.mushaf', name:'المصحف الشريف', tag:'مجاني بالكامل', on:true},
     {pkg:'sa.awqat.app', name:'مواقيت الصلاة', tag:'مجاني بالكامل', on:true},
-    {pkg:'sa.tawtheeq.app', name:'توثيق Pro', tag:'مجانًا بمناسبة الإطلاق', on:true}
+    {pkg:'sa.tawtheeq.app', name:'توثيق Pro', tag:'مجانًا بمناسبة الإطلاق', on:true},
+    {pkg:'sa.jja.kasho', name:'حاسبة البلوت', tag:'مجاني بالكامل', on:false}
   ].filter(function(a){ return a.on; });
   // The store needs a while after joining before it shows the app; the install button waits this long.
   var WAIT_MS=10*60*1000;
@@ -228,6 +234,7 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
   $('icons').innerHTML=APPS.map(function(a){
     return '<figure><img src="icons/'+a.pkg+'.png" alt=""><figcaption>'+a.name+'</figcaption></figure>';
   }).join('');
+  if(APPS.length===4) $('icons').classList.add('four');
 
   var R=19, C=2*Math.PI*R;
   function card(a){
