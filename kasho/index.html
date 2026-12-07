@@ -165,7 +165,7 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
 
   <!-- 2: one button per app: join the test, wait, install -->
   <section class="screen" id="s2" hidden>
-    <h1>اشترك في كاشو</h1>
+    <h1>اشترك في كاشو والمصحف</h1>
     <div class="hint" id="optinHint">
       <span>بعد «اشترك» اضغط</span>
       <span class="gbtn fill">Become a tester</span>
@@ -174,18 +174,15 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
     <div id="apps"></div>
     <div class="keep" id="keep" hidden>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
-      <span>افتح كاشو وسجّل فيه صكاتكم، وأبقه عندك ١٤ يومًا</span>
+      <span>أبقِ التطبيقين عندك ١٤ يومًا، وسجّل صكاتكم في كاشو</span>
     </div>
   </section>
 
   <!-- iPhone: Kasho is out on the App Store, no test to join -->
   <section class="screen" id="s3" hidden>
-    <h1>كاشو على الآيفون</h1>
-    <p class="sub">حاسبة البلوت، مجاني في App Store</p>
-    <div class="app">
-      <div class="row"><img src="../icons/sa.jja.kasho.png" alt=""><div><h2>كاشو</h2><span class="tag">مجاني بالكامل</span></div></div>
-      <a class="btn ok" href="https://apps.apple.com/app/id6838766404">ثبّت من App Store</a>
-    </div>
+    <h1>كاشو والمصحف على الآيفون</h1>
+    <p class="sub">مجانًا في App Store</p>
+    <div id="iosApps"></div>
   </section>
 
   <div class="help" id="help" hidden>
@@ -195,7 +192,7 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
     <h3>المتجر قال «لم يتم العثور على العنصر»؟</h3>
     <p>المتجر يحتاج دقائق بعد الاشتراك. جرّب بعد قليل.</p>
     <h3>هل تعمل على الآيفون؟</h3>
-    <p>نعم، كاشو في App Store. <a href="https://apps.apple.com/app/id6838766404">ثبّته من هنا</a>.</p>
+    <p>نعم، كاشو والمصحف في App Store. افتح هذه الصفحة من الآيفون.</p>
     <h3>للتواصل</h3>
     <p><a href="mailto:j.j.a.softeware@gmail.com" dir="ltr">j.j.a.softeware@gmail.com</a></p>
     <button class="ghost" type="button" id="restart">ابدأ من جديد</button>
@@ -211,9 +208,10 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
 </div>
 <script>
 (function(){
-  // Kasho only (the page for Baloot players); the icon is shared with the main page in ../icons/.
+  // The page for Baloot players: Kasho first, then Mushaf Taibah (owner, 2026-12-07). Icons are shared with the main page in ../icons/.
   var APPS=[
-    {pkg:'sa.jja.kasho', name:'كاشو', tag:'مجاني بالكامل', on:true}
+    {pkg:'sa.jja.kasho', name:'كاشو', tag:'مجاني بالكامل', ios:'https://apps.apple.com/app/id6838766404', on:true},
+    {pkg:'sa.taibah.mushaf', name:'مصحف طيبة', tag:'مجاني بالكامل', ios:'https://apps.apple.com/app/id6838750233', on:true}
   ].filter(function(a){ return a.on; });
   // The store needs a while after joining before it shows the app; the install button waits this long.
   var WAIT_MS=10*60*1000;
@@ -229,7 +227,7 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
     // Someone who already joined the group on the main page (same group) skips that step here.
     try{
       var main=JSON.parse(localStorage.getItem('jja-join-v3')||'null');
-      if(main && main.joined){ st.joined=main.joined; if(main.apps && main.apps['sa.jja.kasho']) st.apps['sa.jja.kasho']=main.apps['sa.jja.kasho']; }
+      if(main && main.joined){ st.joined=main.joined; if(main.apps) APPS.forEach(function(a){ if(main.apps[a.pkg]) st.apps[a.pkg]=main.apps[a.pkg]; }); }
     }catch(e){}
   }
   st.apps=st.apps||{};
@@ -240,6 +238,10 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
     return '<figure><img src="../icons/'+a.pkg+'.png" alt=""><figcaption>'+a.name+'</figcaption></figure>';
   }).join('');
   if(APPS.length===4) $('icons').classList.add('four');
+  $('iosApps').innerHTML=APPS.map(function(a){
+    return '<div class="app"><div class="row"><img src="../icons/'+a.pkg+'.png" alt=""><div><h2>'+a.name+'</h2><span class="tag">'+a.tag+'</span></div></div>'+
+      '<a class="btn ok" href="'+a.ios+'">ثبّت من App Store</a></div>';
+  }).join('');
 
   var R=19, C=2*Math.PI*R;
   function card(a){
