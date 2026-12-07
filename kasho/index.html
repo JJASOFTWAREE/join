@@ -165,7 +165,6 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
 
   <!-- 2: one button per app: join the test, wait, install -->
   <section class="screen" id="s2" hidden>
-    <h1>اشترك في كاشو والمصحف</h1>
     <div class="hint" id="optinHint">
       <span>بعد «اشترك» اضغط</span>
       <span class="gbtn fill">Become a tester</span>
@@ -180,8 +179,6 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
 
   <!-- iPhone: Kasho is out on the App Store, no test to join -->
   <section class="screen" id="s3" hidden>
-    <h1>كاشو والمصحف على الآيفون</h1>
-    <p class="sub">مجانًا في App Store</p>
     <div id="iosApps"></div>
   </section>
 
@@ -208,10 +205,10 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
 </div>
 <script>
 (function(){
-  // The page for Baloot players: Kasho first, then Mushaf Taibah (owner, 2026-12-07). Icons are shared with the main page in ../icons/.
+  // The page for Baloot players: Mushaf Taibah first, then Kasho, no titles over the cards (owner, 2026-12-07). Icons are shared with the main page in ../icons/.
   var APPS=[
-    {pkg:'sa.jja.kasho', name:'كاشو', tag:'مجاني بالكامل', ios:'https://apps.apple.com/app/id6838766404', on:true},
-    {pkg:'sa.taibah.mushaf', name:'مصحف طيبة', tag:'مجاني بالكامل', ios:'https://apps.apple.com/app/id6838750233', on:true}
+    {pkg:'sa.taibah.mushaf', name:'مصحف طيبة', tag:'مجاني بالكامل', ios:'https://apps.apple.com/app/id6838750233', on:true},
+    {pkg:'sa.jja.kasho', name:'كاشو', tag:'مجاني بالكامل', ios:'https://apps.apple.com/app/id6838766404', on:true}
   ].filter(function(a){ return a.on; });
   // The store needs a while after joining before it shows the app; the install button waits this long.
   var WAIT_MS=10*60*1000;
