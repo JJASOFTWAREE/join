@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مصحف طيبة وكاشو | تطبيقات مجانية للآيفون والأندرويد</title>
-<meta name="description" content="مصحف طيبة، وكاشو حاسبة البلوت: تطبيقات مجانية للآيفون والأندرويد.">
-<meta property="og:title" content="مصحف طيبة وكاشو | تطبيقات مجانية للآيفون والأندرويد">
-<meta property="og:description" content="مصحف طيبة، وكاشو حاسبة البلوت: تطبيقات مجانية للآيفون والأندرويد.">
+<title>كاشو — حاسبة البلوت | مجاني للآيفون والأندرويد</title>
+<meta name="description" content="كاشو، حاسبة البلوت: سجّل النتيجة بلمسة واعرف كم يبيلكم. مجاني للآيفون والأندرويد.">
+<meta property="og:title" content="كاشو — حاسبة البلوت | مجاني للآيفون والأندرويد">
+<meta property="og:description" content="كاشو، حاسبة البلوت: سجّل النتيجة بلمسة واعرف كم يبيلكم. مجاني للآيفون والأندرويد.">
 <meta property="og:image" content="https://jjasoftwaree.github.io/join/kasho/share.png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
@@ -173,7 +173,7 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
     <div id="apps"></div>
     <div class="keep" id="keep" hidden>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
-      <span>أبقِ التطبيقين عندك ١٤ يومًا، وسجّل صكاتكم في كاشو</span>
+      <span>أبقِ كاشو عندك ١٤ يومًا، وسجّل صكاتكم فيه</span>
     </div>
   </section>
 
@@ -189,7 +189,7 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
     <h3>المتجر قال «لم يتم العثور على العنصر»؟</h3>
     <p>المتجر يحتاج دقائق بعد الاشتراك. جرّب بعد قليل.</p>
     <h3>هل تعمل على الآيفون؟</h3>
-    <p>نعم، كاشو والمصحف في App Store. افتح هذه الصفحة من الآيفون.</p>
+    <p>نعم، كاشو في App Store. افتح هذه الصفحة من الآيفون.</p>
     <h3>للتواصل</h3>
     <p><a href="mailto:j.j.a.softeware@gmail.com" dir="ltr">j.j.a.softeware@gmail.com</a></p>
     <button class="ghost" type="button" id="restart">ابدأ من جديد</button>
@@ -205,9 +205,9 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
 </div>
 <script>
 (function(){
-  // The page for Baloot players: Mushaf Taibah first, then Kasho, no titles over the cards (owner, 2026-12-07). Icons are embedded below by tools/embed-icons.py from ../icons/.
+  // The page for Baloot players: Kasho alone, to reach 12 testers (owner, 2026-12-11; Mushaf was here from 2026-12-07, kept off with on:false). Icons are embedded below by tools/embed-icons.py from ../icons/.
   var APPS=[
-    {pkg:'sa.taibah.mushaf', name:'مصحف طيبة', tag:'مجاني بالكامل', ios:'https://apps.apple.com/app/id6838750233', on:true},
+    {pkg:'sa.taibah.mushaf', name:'مصحف طيبة', tag:'مجاني بالكامل', ios:'https://apps.apple.com/app/id6838750233', on:false},
     {pkg:'sa.jja.kasho', name:'كاشو', tag:'مجاني بالكامل', ios:'https://apps.apple.com/app/id6838766404', on:true}
   ].filter(function(a){ return a.on; });
   // ICONS:BEGIN made by tools/embed-icons.py from icons/; do not edit by hand.
@@ -335,7 +335,7 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
   }
 
   var URL='https://jjasoftwaree.github.io/join/kasho/';
-  var MSG='مصحف طيبة، وكاشو حاسبة البلوت: تطبيقات مجانية للآيفون والأندرويد. حمّلها من هنا:\n'+URL;
+  var MSG='كاشو، حاسبة البلوت: سجّل النتيجة بلمسة واعرف كم يبيلكم. مجاني للآيفون والأندرويد، حمّله من هنا:\n'+URL;
   var share=$('share');
   share.href='https://wa.me/?text='+encodeURIComponent(MSG);
   share.addEventListener('click', function(e){
