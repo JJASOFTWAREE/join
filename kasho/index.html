@@ -113,6 +113,8 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
 .under{display:flex;justify-content:center;min-height:0}
 .link{background:none;border:0;color:var(--muted);font:inherit;font-size:14.5px;min-height:48px;padding:6px 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .note{text-align:center;color:var(--muted);font-size:14px;margin:8px 0 0}
+.acct{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;line-height:1.5;margin:10px 2px 0}
+.acct svg{flex:none;color:var(--text)}
 .keep{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--ok-bg);font-size:15.5px;font-weight:600}
 .keep svg{flex:none;color:var(--ok)}
 
@@ -176,7 +178,7 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
     <p>انضم للمجموعة أولًا ثم ارجع واضغط «اشترك».</p>
     <a class="ghost" href="https://groups.google.com/g/jja-software-testers">افتح صفحة المجموعة</a>
     <h3>المتجر قال «لم يتم العثور على العنصر»؟</h3>
-    <p>المتجر يحتاج دقائق بعد الاشتراك. جرّب بعد قليل.</p>
+    <p>تأكد أن حساب المتجر هو الإيميل الذي اشتركت به: اضغط صورتك في أعلى المتجر وبدّله. وإن اشتركت قبل قليل فالمتجر يحتاج دقائق، جرّب بعد قليل.</p>
     <h3>للتواصل</h3>
     <p><a href="mailto:j.j.a.softeware@gmail.com" dir="ltr">j.j.a.softeware@gmail.com</a></p>
     <button class="ghost" type="button" id="restart">ابدأ من جديد</button>
@@ -249,7 +251,9 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
         '<div class="under"><button class="link" type="button" data-act="skip">جرّب الآن</button></div>';
     } else {
       body='<a class="btn ok" data-act="install" href="https://play.google.com/store/apps/details?id='+a.pkg+'">'+(s.opened?'افتح المتجر':'ثبّت')+'</a>'+
-        (s.opened?'':'<p class="note">إن لم يفتح، جرّب بعد دقائق</p>');
+        // The Play Store opens with its own account; a phone with several emails often shows "Item not found" (owner, 2026-12-11).
+        '<p class="acct"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.6c1.3-2.3 3.4-3.4 5.8-3.4s4.5 1.1 5.8 3.4"/></svg>'+
+        '<span>ما لقيت كاشو في المتجر؟ اضغط صورتك في أعلاه، واختر الإيميل الذي اشتركت به</span></p>';
     }
     el.innerHTML=head+body;
     return el;
