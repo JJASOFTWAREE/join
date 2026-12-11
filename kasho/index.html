@@ -113,8 +113,12 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
 .under{display:flex;justify-content:center;min-height:0}
 .link{background:none;border:0;color:var(--muted);font:inherit;font-size:14.5px;min-height:48px;padding:6px 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .note{text-align:center;color:var(--muted);font-size:14px;margin:8px 0 0}
-.acct{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;line-height:1.5;margin:10px 2px 0}
-.acct svg{flex:none;color:var(--text)}
+.acct{display:flex;gap:12px;align-items:center;min-height:56px;margin-top:10px;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface2);color:var(--text);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.acct:active{opacity:.75}
+.acct:focus-visible{outline:3px solid var(--gold-strong);outline-offset:3px}
+.acct svg{flex:none}
+.acct b{display:block;font-size:15.5px;line-height:1.4}
+.acct small{display:block;color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:2px}
 .keep{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--ok-bg);font-size:15.5px;font-weight:600}
 .keep svg{flex:none;color:var(--ok)}
 
@@ -231,6 +235,7 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
   }).join('');
   if(APPS.length===4) $('icons').classList.add('four');
 
+  var PLAY_HOME='intent://play.google.com/store/apps#Intent;scheme=https;package=com.android.vending;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps')+';end';
   var R=19, C=2*Math.PI*R;
   function card(a){
     var s=app(a.pkg), now=Date.now();
@@ -251,9 +256,10 @@ h1{font-size:clamp(25px,7.4vw,31px);line-height:1.4;margin:14px 0 4px;font-weigh
         '<div class="under"><button class="link" type="button" data-act="skip">جرّب الآن</button></div>';
     } else {
       body='<a class="btn ok" data-act="install" href="https://play.google.com/store/apps/details?id='+a.pkg+'">'+(s.opened?'افتح المتجر':'ثبّت')+'</a>'+
-        // The Play Store opens with its own account; a phone with several emails often shows "Item not found" (owner, 2026-12-11).
-        '<p class="acct"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.6c1.3-2.3 3.4-3.4 5.8-3.4s4.5 1.1 5.8 3.4"/></svg>'+
-        '<span>ما لقيت كاشو في المتجر؟ اضغط صورتك في أعلاه، واختر الإيميل الذي اشتركت به</span></p>';
+        // The Play Store opens with its own account, and its "Item not found" page has no account picture (owner's video, 2026-12-11).
+        // This opens the Play Store home, where the picture is, so the visitor switches the email and comes back; no Play app: the Play website.
+        '<a class="acct" href="'+PLAY_HOME+'"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.6c1.3-2.3 3.4-3.4 5.8-3.4s4.5 1.1 5.8 3.4"/></svg>'+
+        '<span><b>بدّل حساب المتجر</b><small>اضغط صورتك في أعلى المتجر واختر الإيميل الذي اشتركت به، ثم ارجع هنا واضغط «'+(s.opened?'افتح المتجر':'ثبّت')+'»</small></span></a>';
     }
     el.innerHTML=head+body;
     return el;
